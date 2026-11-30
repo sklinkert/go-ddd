@@ -27,7 +27,10 @@ func NewSellerService(repo repositories.SellerRepository, idempotencyRepo reposi
 // CreateSeller saves a new seller
 func (s *SellerService) CreateSeller(ctx context.Context, sellerCommand *command.CreateSellerCommand) (*command.CreateSellerCommandResult, error) {
 	return withIdempotency(ctx, s.idempotencyRepo, sellerCommand.IdempotencyKey, sellerCommand, func() (*command.CreateSellerCommandResult, error) {
-		newSeller := entities.NewSeller(sellerCommand.Name)
+		newSeller, err := entities.NewSeller(sellerCommand.Name)
+		if err != nil {
+			return nil, err
+		}
 
 		validatedSeller, err := entities.NewValidatedSeller(newSeller)
 		if err != nil {

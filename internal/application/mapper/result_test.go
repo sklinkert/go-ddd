@@ -29,8 +29,10 @@ func TestNewSellerResultFromEntity_Nil(t *testing.T) {
 }
 
 func TestNewSellerResultFromValidatedEntity(t *testing.T) {
-	validated, err := entities.NewValidatedSeller(entities.NewSeller("Acme"))
-	assert.NoError(t, err)
+	seller, err := entities.NewSeller("Acme")
+	require.NoError(t, err)
+	validated, err := entities.NewValidatedSeller(seller)
+	require.NoError(t, err)
 
 	result := NewSellerResultFromValidatedEntity(validated)
 
@@ -63,11 +65,15 @@ func TestNewProductResultFromEntity_Nil(t *testing.T) {
 }
 
 func TestNewProductResultFromValidatedEntity(t *testing.T) {
-	validatedSeller, err := entities.NewValidatedSeller(entities.NewSeller("Acme"))
+	seller, err := entities.NewSeller("Acme")
+	require.NoError(t, err)
+	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 	price, err := entities.NewMoney(999, entities.USD)
 	require.NoError(t, err)
-	validatedProduct, err := entities.NewValidatedProduct(entities.NewProduct("Widget", price, *validatedSeller))
+	product, err := entities.NewProduct("Widget", price, *validatedSeller)
+	require.NoError(t, err)
+	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 
 	result := NewProductResultFromValidatedEntity(validatedProduct)

@@ -20,7 +20,8 @@ func TestSqlcSellerRepository_Create(t *testing.T) {
 	repo := NewSqlcSellerRepository(testDB.Queries)
 
 	// Create a seller
-	seller := entities.NewSeller("Test Seller")
+	seller, err := entities.NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -42,7 +43,8 @@ func TestSqlcSellerRepository_FindById(t *testing.T) {
 	repo := NewSqlcSellerRepository(testDB.Queries)
 
 	// Create test data
-	seller := entities.NewSeller("Test Seller")
+	seller, err := entities.NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -83,11 +85,14 @@ func TestSqlcSellerRepository_FindAll(t *testing.T) {
 	repo := NewSqlcSellerRepository(testDB.Queries)
 
 	// Create multiple sellers
-	seller1 := entities.NewSeller("Seller One")
+	seller1, err := entities.NewSeller("Seller One")
+	require.NoError(t, err)
 	validatedSeller1, err := entities.NewValidatedSeller(seller1)
 	require.NoError(t, err)
 
-	seller2 := entities.NewSeller("Seller Two")
+	seller2, err := entities.NewSeller("Seller Two")
+
+	require.NoError(t, err)
 	validatedSeller2, err := entities.NewValidatedSeller(seller2)
 	require.NoError(t, err)
 
@@ -141,7 +146,8 @@ func TestSqlcSellerRepository_Update(t *testing.T) {
 	repo := NewSqlcSellerRepository(testDB.Queries)
 
 	// Create test data
-	seller := entities.NewSeller("Original Seller")
+	seller, err := entities.NewSeller("Original Seller")
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -200,7 +206,8 @@ func TestSqlcSellerRepository_Delete(t *testing.T) {
 	repo := NewSqlcSellerRepository(testDB.Queries)
 
 	// Create test data
-	seller := entities.NewSeller("Test Seller")
+	seller, err := entities.NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -240,7 +247,8 @@ func TestSqlcSellerRepository_Delete_WithExistingProducts(t *testing.T) {
 	productRepo := NewSqlcProductRepository(testDB.Pool)
 
 	// Create a seller
-	seller := entities.NewSeller("Test Seller")
+	seller, err := entities.NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -248,7 +256,8 @@ func TestSqlcSellerRepository_Delete_WithExistingProducts(t *testing.T) {
 	require.NoError(t, err)
 
 	// Create a product for the seller
-	product := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.USD), *validatedSeller)
+	product, err := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.USD), *validatedSeller)
+	require.NoError(t, err)
 	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 
@@ -294,7 +303,9 @@ func TestSqlcSellerRepository_Create_LongName(t *testing.T) {
 		longName[i] = 'A'
 	}
 
-	seller := entities.NewSeller(string(longName))
+	seller, err := entities.NewSeller(string(longName))
+
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 

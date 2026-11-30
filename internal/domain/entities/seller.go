@@ -14,13 +14,18 @@ type Seller struct {
 	Name      string
 }
 
-func NewSeller(name string) *Seller {
-	return &Seller{
+func NewSeller(name string) (*Seller, error) {
+	seller := &Seller{
 		Id:        uuid.Must(uuid.NewV7()),
 		CreatedAt: time.Now(),
 		UpdatedAt: time.Now(),
 		Name:      name,
 	}
+	if err := seller.validate(); err != nil {
+		return nil, err
+	}
+
+	return seller, nil
 }
 
 func (s *Seller) validate() error {

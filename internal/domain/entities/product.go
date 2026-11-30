@@ -39,7 +39,7 @@ func (p *Product) validate() error {
 // NewProduct requires a ValidatedSeller so a product can only ever be
 // created against a seller that passed validation. The product stores just
 // the seller's Id: sellers are a separate aggregate and must not be embedded.
-func NewProduct(name string, price Money, seller ValidatedSeller) *Product {
+func NewProduct(name string, price Money, seller ValidatedSeller) (*Product, error) {
 	product := &Product{
 		Id:        uuid.Must(uuid.NewV7()),
 		CreatedAt: time.Now(),
@@ -48,10 +48,13 @@ func NewProduct(name string, price Money, seller ValidatedSeller) *Product {
 		Price:     price,
 		SellerId:  seller.Id,
 	}
+	if err := product.validate(); err != nil {
+		return nil, err
+	}
 
 	product.recordEvent(events.NewProductCreated(product.Id, name, price.MinorUnits(), string(price.Currency()), seller.Id))
 
-	return product
+	return product, nil
 }
 
 func (p *Product) recordEvent(event events.DomainEvent) {

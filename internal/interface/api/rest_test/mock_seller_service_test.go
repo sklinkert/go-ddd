@@ -25,7 +25,10 @@ func NewMockSellerService() interfaces.SellerService {
 func (m *MockSellerService) CreateSeller(ctx context.Context, seller *command.CreateSellerCommand) (*command.CreateSellerCommandResult, error) {
 	var result command.CreateSellerCommandResult
 
-	newSeller := entities.NewSeller(seller.Name)
+	newSeller, err := entities.NewSeller(seller.Name)
+	if err != nil {
+		return nil, err
+	}
 
 	validatedSeller, err := entities.NewValidatedSeller(newSeller)
 	if err != nil {

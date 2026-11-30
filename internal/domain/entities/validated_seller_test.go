@@ -20,7 +20,10 @@ func TestSellerValidation(t *testing.T) {
 
 func TestNewValidatedSeller(t *testing.T) {
 	// Test valid seller
-	seller := NewSeller("Example Seller")
+	seller, err := NewSeller("Example Seller")
+	if err != nil {
+		t.Fatalf("Expected no error, but got %s", err)
+	}
 	validatedSeller, err := NewValidatedSeller(seller)
 	if err != nil {
 		t.Errorf("Expected seller to be valid, but got error: %s", err)
@@ -30,7 +33,7 @@ func TestNewValidatedSeller(t *testing.T) {
 	}
 
 	// Test invalid seller
-	invalidSeller := NewSeller("")
+	invalidSeller := &Seller{}
 	validatedSeller, err = NewValidatedSeller(invalidSeller)
 	if err == nil {
 		t.Error("Expected error when validating invalid seller, but got none")

@@ -183,8 +183,10 @@ func TestProductService_UpdateProduct_SellerChangedSuccess(t *testing.T) {
 	assert.NoError(t, err)
 
 	// Persist a second seller and move the product to it.
-	sellerB, err := entities.NewValidatedSeller(entities.NewSeller("Globex"))
-	assert.NoError(t, err)
+	sellerBEntity, err := entities.NewSeller("Globex")
+	require.NoError(t, err)
+	sellerB, err := entities.NewValidatedSeller(sellerBEntity)
+	require.NoError(t, err)
 	_, err = sellerRepo.Create(context.Background(), sellerB)
 	assert.NoError(t, err)
 

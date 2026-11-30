@@ -19,7 +19,9 @@ func TestSqlcProductRepository_Create_WritesOutboxEvent(t *testing.T) {
 	repo := NewSqlcProductRepository(testDB.Pool)
 	validatedSeller := createTestSeller(t, testDB, "Outbox Seller")
 
-	product := entities.NewProduct("Outbox Product", mustMoney(t, 1299, entities.EUR), *validatedSeller)
+	product, err := entities.NewProduct("Outbox Product", mustMoney(t, 1299, entities.EUR), *validatedSeller)
+
+	require.NoError(t, err)
 	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 

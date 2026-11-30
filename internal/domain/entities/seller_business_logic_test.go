@@ -9,24 +9,26 @@ import (
 )
 
 func TestSeller_UpdateName(t *testing.T) {
-	seller := NewSeller("Original Seller")
+	seller, err := NewSeller("Original Seller")
+	require.NoError(t, err)
 	originalUpdatedAt := seller.UpdatedAt
 
 	// Give some time to ensure UpdatedAt changes
 	time.Sleep(1 * time.Millisecond)
 
 	// Test successful name update
-	err := seller.UpdateName("Updated Seller")
+	err = seller.UpdateName("Updated Seller")
 	assert.NoError(t, err)
 	assert.Equal(t, "Updated Seller", seller.Name)
 	assert.True(t, seller.UpdatedAt.After(originalUpdatedAt))
 }
 
 func TestSeller_UpdateName_EmptyName(t *testing.T) {
-	seller := NewSeller("Original Seller")
+	seller, err := NewSeller("Original Seller")
+	require.NoError(t, err)
 
 	// Test empty name validation
-	err := seller.UpdateName("")
+	err = seller.UpdateName("")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "name must not be empty")
 	// Note: The current implementation modifies first, then validates, so name changes even on error
@@ -80,7 +82,8 @@ func TestSeller_Validate_AllEdgeCases(t *testing.T) {
 }
 
 func TestSeller_UpdateName_LongName(t *testing.T) {
-	seller := NewSeller("Original Seller")
+	seller, err := NewSeller("Original Seller")
+	require.NoError(t, err)
 
 	// Test very long name (should succeed as there's no length validation)
 	longName := string(make([]byte, 1000))
@@ -88,13 +91,14 @@ func TestSeller_UpdateName_LongName(t *testing.T) {
 		longName = longName[:i] + "A"
 	}
 
-	err := seller.UpdateName(longName)
+	err = seller.UpdateName(longName)
 	assert.NoError(t, err)
 	assert.Equal(t, longName, seller.Name)
 }
 
 func TestSeller_IsValid(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 

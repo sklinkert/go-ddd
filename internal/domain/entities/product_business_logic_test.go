@@ -17,11 +17,14 @@ func mustMoney(t *testing.T, minorUnits int64, currency Currency) Money {
 }
 
 func TestProduct_UpdateName(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 
-	product := NewProduct("Original Product", mustMoney(t, 9999, USD), *validatedSeller)
+	product, err := NewProduct("Original Product", mustMoney(t, 9999, USD), *validatedSeller)
+
+	require.NoError(t, err)
 	originalUpdatedAt := product.UpdatedAt
 
 	// Give some time to ensure UpdatedAt changes
@@ -35,11 +38,14 @@ func TestProduct_UpdateName(t *testing.T) {
 }
 
 func TestProduct_UpdateName_EmptyName(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 
-	product := NewProduct("Original Product", mustMoney(t, 9999, USD), *validatedSeller)
+	product, err := NewProduct("Original Product", mustMoney(t, 9999, USD), *validatedSeller)
+
+	require.NoError(t, err)
 
 	// Test empty name validation
 	err = product.UpdateName("")
@@ -50,11 +56,14 @@ func TestProduct_UpdateName_EmptyName(t *testing.T) {
 }
 
 func TestProduct_UpdatePrice(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 
-	product := NewProduct("Test Product", mustMoney(t, 5000, USD), *validatedSeller)
+	product, err := NewProduct("Test Product", mustMoney(t, 5000, USD), *validatedSeller)
+
+	require.NoError(t, err)
 	originalUpdatedAt := product.UpdatedAt
 
 	// Give some time to ensure UpdatedAt changes
@@ -69,11 +78,14 @@ func TestProduct_UpdatePrice(t *testing.T) {
 }
 
 func TestProduct_UpdatePrice_ZeroPrice(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 
-	product := NewProduct("Test Product", mustMoney(t, 5000, USD), *validatedSeller)
+	product, err := NewProduct("Test Product", mustMoney(t, 5000, USD), *validatedSeller)
+
+	require.NoError(t, err)
 
 	zeroPrice := mustMoney(t, 0, USD)
 	err = product.UpdatePrice(zeroPrice)
@@ -84,14 +96,19 @@ func TestProduct_UpdatePrice_ZeroPrice(t *testing.T) {
 }
 
 func TestProduct_AssignSeller(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 
-	product := NewProduct("Test Product", mustMoney(t, 5000, USD), *validatedSeller)
+	product, err := NewProduct("Test Product", mustMoney(t, 5000, USD), *validatedSeller)
+
+	require.NoError(t, err)
 	originalUpdatedAt := product.UpdatedAt
 
-	newSeller := NewSeller("New Seller")
+	newSeller, err := NewSeller("New Seller")
+
+	require.NoError(t, err)
 	validatedNewSeller, err := NewValidatedSeller(newSeller)
 	require.NoError(t, err)
 
@@ -104,7 +121,8 @@ func TestProduct_AssignSeller(t *testing.T) {
 }
 
 func TestProduct_Validate_CreatedAtAfterUpdatedAt(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -124,7 +142,8 @@ func TestProduct_Validate_CreatedAtAfterUpdatedAt(t *testing.T) {
 }
 
 func TestProduct_Validate_AllEdgeCases(t *testing.T) {
-	seller := NewSeller("Test Seller")
+	seller, err := NewSeller("Test Seller")
+	require.NoError(t, err)
 	validatedSeller, err := NewValidatedSeller(seller)
 	require.NoError(t, err)
 

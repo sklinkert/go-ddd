@@ -42,7 +42,10 @@ func (s *ProductService) CreateProduct(ctx context.Context, productCommand *comm
 			return nil, err
 		}
 
-		newProduct := entities.NewProduct(productCommand.Name, price, *validatedSeller)
+		newProduct, err := entities.NewProduct(productCommand.Name, price, *validatedSeller)
+		if err != nil {
+			return nil, err
+		}
 
 		validatedProduct, err := entities.NewValidatedProduct(newProduct)
 		if err != nil {

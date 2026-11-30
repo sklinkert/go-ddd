@@ -10,6 +10,7 @@ import (
 	"github.com/sklinkert/go-ddd/internal/application/command"
 	"github.com/sklinkert/go-ddd/internal/application/query"
 	"github.com/sklinkert/go-ddd/internal/domain/entities"
+	"github.com/stretchr/testify/require"
 )
 
 // MockProductRepository is a mock implementation of the ProductRepository interface
@@ -212,7 +213,8 @@ func getCreateProductCommand(name string, priceMinorUnits int64, sellerId uuid.U
 }
 
 func createPersistedSeller(t *testing.T, sellerRepo *MockSellerRepository) *entities.ValidatedSeller {
-	seller := entities.NewSeller("John Doe")
+	seller, err := entities.NewSeller("John Doe")
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	if err != nil {
 		t.Fatalf("Unexpected error: %s", err)

@@ -24,7 +24,9 @@ func createTestSeller(t *testing.T, testDB *testhelpers.PostgresTestContainer, n
 	t.Helper()
 	sellerRepo := NewSqlcSellerRepository(testDB.Queries)
 
-	seller := entities.NewSeller(name)
+	seller, err := entities.NewSeller(name)
+
+	require.NoError(t, err)
 	validatedSeller, err := entities.NewValidatedSeller(seller)
 	require.NoError(t, err)
 
@@ -42,7 +44,8 @@ func TestSqlcProductRepository_Create(t *testing.T) {
 	validatedSeller := createTestSeller(t, testDB, "Test Seller")
 
 	// Create a product
-	product := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.USD), *validatedSeller)
+	product, err := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.USD), *validatedSeller)
+	require.NoError(t, err)
 	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 
@@ -68,7 +71,9 @@ func TestSqlcProductRepository_FindById(t *testing.T) {
 	repo := NewSqlcProductRepository(testDB.Pool)
 	validatedSeller := createTestSeller(t, testDB, "Test Seller")
 
-	product := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.EUR), *validatedSeller)
+	product, err := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.EUR), *validatedSeller)
+
+	require.NoError(t, err)
 	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 
@@ -110,11 +115,14 @@ func TestSqlcProductRepository_FindAll(t *testing.T) {
 	validatedSeller := createTestSeller(t, testDB, "Test Seller")
 
 	// Create multiple products
-	product1 := entities.NewProduct("Product 1", mustMoney(t, 1000, entities.USD), *validatedSeller)
+	product1, err := entities.NewProduct("Product 1", mustMoney(t, 1000, entities.USD), *validatedSeller)
+	require.NoError(t, err)
 	validatedProduct1, err := entities.NewValidatedProduct(product1)
 	require.NoError(t, err)
 
-	product2 := entities.NewProduct("Product 2", mustMoney(t, 2000, entities.EUR), *validatedSeller)
+	product2, err := entities.NewProduct("Product 2", mustMoney(t, 2000, entities.EUR), *validatedSeller)
+
+	require.NoError(t, err)
 	validatedProduct2, err := entities.NewValidatedProduct(product2)
 	require.NoError(t, err)
 
@@ -170,7 +178,9 @@ func TestSqlcProductRepository_Update(t *testing.T) {
 	repo := NewSqlcProductRepository(testDB.Pool)
 	validatedSeller := createTestSeller(t, testDB, "Test Seller")
 
-	product := entities.NewProduct("Original Product", mustMoney(t, 5000, entities.USD), *validatedSeller)
+	product, err := entities.NewProduct("Original Product", mustMoney(t, 5000, entities.USD), *validatedSeller)
+
+	require.NoError(t, err)
 	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 
@@ -234,7 +244,9 @@ func TestSqlcProductRepository_Delete(t *testing.T) {
 	repo := NewSqlcProductRepository(testDB.Pool)
 	validatedSeller := createTestSeller(t, testDB, "Test Seller")
 
-	product := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.USD), *validatedSeller)
+	product, err := entities.NewProduct("Test Product", mustMoney(t, 9999, entities.USD), *validatedSeller)
+
+	require.NoError(t, err)
 	validatedProduct, err := entities.NewValidatedProduct(product)
 	require.NoError(t, err)
 

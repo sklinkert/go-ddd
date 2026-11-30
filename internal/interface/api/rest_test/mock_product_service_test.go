@@ -37,11 +37,14 @@ func (m *MockProductService) CreateProduct(ctx context.Context, productCommand *
 		return nil, err
 	}
 
-	var newProduct = entities.NewProduct(
+	newProduct, err := entities.NewProduct(
 		productCommand.Name,
 		price,
 		*validatedSeller,
 	)
+	if err != nil {
+		return nil, err
+	}
 
 	validatedProduct, err := entities.NewValidatedProduct(newProduct)
 	if err != nil {
