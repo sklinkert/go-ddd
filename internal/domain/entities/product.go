@@ -67,24 +67,28 @@ func (p *Product) PullEvents() []events.DomainEvent {
 	return pulled
 }
 
-func (p *Product) UpdateName(name string) error {
-	p.Name = name
-	p.UpdatedAt = time.Now()
+// apply commits a change only if the result is valid; on error p is untouched.
+func (p *Product) apply(change func(*Product)) error {
+	updated := *p
+	change(&updated)
+	updated.UpdatedAt = time.Now()
+	if err := updated.validate(); err != nil {
+		return err
+	}
 
-	return p.validate()
+	*p = updated
+	return nil
+}
+
+func (p *Product) UpdateName(name string) error {
+	return p.apply(func(u *Product) { u.Name = name })
 }
 
 func (p *Product) UpdatePrice(price Money) error {
-	p.Price = price
-	p.UpdatedAt = time.Now()
-
-	return p.validate()
+	return p.apply(func(u *Product) { u.Price = price })
 }
 
 // AssignSeller moves the product to a different (validated) seller.
 func (p *Product) AssignSeller(seller ValidatedSeller) error {
-	p.SellerId = seller.Id
-	p.UpdatedAt = time.Now()
-
-	return p.validate()
+	return p.apply(func(u *Product) { u.SellerId = seller.Id })
 }
