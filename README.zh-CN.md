@@ -10,6 +10,8 @@
 
 `go-ddd` 帮助你快速搭建生产级的 Go 后端服务，将业务规则、基础设施与交付层代码清晰分离。开箱即用：一套明确取舍的 DDD 构建块、CQRS 命令与查询流、幂等的写入路径、基于事务性发件箱（Transactional Outbox）的领域事件，以及让数据库模式与代码保持同步的工具链。
 
+> **在找 TypeScript？** 请查看 TypeScript / NestJS 配套模板：[sklinkert/ts-ddd](https://github.com/sklinkert/ts-ddd)。
+
 > 📚 **第一次接触 DDD？[从教程开始 →](https://sklinkert.github.io/go-ddd/)**
 > 九章教程从零讲解领域驱动设计，全程以本仓库代码为实例。（教程为英文）
 
