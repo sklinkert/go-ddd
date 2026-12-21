@@ -10,6 +10,8 @@
 
 `go-ddd` jump-starts production-grade Go backends that keep business rules, infrastructure, and delivery code cleanly separated. Out of the box you get opinionated DDD building blocks, CQRS command and query flows, idempotent write paths, domain events with a transactional outbox, and tooling to keep schema and code in lockstep.
 
+> **Looking for TypeScript?** Check out the TypeScript / NestJS companion template: [sklinkert/ts-ddd](https://github.com/sklinkert/ts-ddd).
+
 > 📚 **New to DDD? [Start with the tutorial →](https://sklinkert.github.io/go-ddd/)**
 > A nine-chapter walkthrough that teaches Domain-Driven Design from zero, using this codebase as the running example.
 
