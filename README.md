@@ -74,7 +74,7 @@ sequenceDiagram
 
 ## Repository Structure
 
-![ddd-diagram-onion.png](ddd-diagram-onion.png)
+![go-ddd onion architecture](docs/assets/ddd-architecture-onion.svg)
 
 
 - `domain`: The heart of the software, representing business logic and rules.

@@ -74,7 +74,7 @@ sequenceDiagram
 
 ## 仓库结构
 
-![ddd-diagram-onion.png](ddd-diagram-onion.png)
+![go-ddd onion architecture](docs/assets/ddd-architecture-onion.svg)
 
 - `domain`：软件的核心，承载业务逻辑与规则。
     - `entities`：系统中的基础对象，如 `Product` 和 `Seller`，包含基本的校验逻辑。

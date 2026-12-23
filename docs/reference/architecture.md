@@ -4,7 +4,7 @@ The one-page version of the rules the tutorial builds up. If you're evaluating t
 
 ## The onion
 
-![Onion architecture diagram](../assets/ddd-diagram-onion.png)
+![Onion architecture diagram](../assets/ddd-architecture-onion.svg)
 
 Dependencies point **inward only**. The domain sits at the center and imports nothing from the layers around it.
 
