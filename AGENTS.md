@@ -148,4 +148,4 @@ make tidy       # go mod tidy && go mod vendor
 make vulncheck  # go run golang.org/x/vuln/cmd/govulncheck@v1.6.0 -test ./...
 ```
 
-CI (`.github/workflows/go.yml`) runs `go mod verify && go mod tidy && git diff --exit-code go.mod go.sum`, `go build -v ./...`, `go test -race -coverprofile=coverage.out -covermode=atomic ./...`, `golangci-lint` v2, and `make vulncheck`. Keep all of them green.
+CI (`.github/workflows/go.yml`) runs `go mod verify && go mod tidy && git diff --exit-code go.mod go.sum`, `go build -v ./...`, `go test -race ./...`, `golangci-lint` v2, and `make vulncheck`. Keep all of them green.
