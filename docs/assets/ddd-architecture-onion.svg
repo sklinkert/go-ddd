@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">go-ddd onion architecture</title>
+  <desc id="desc">Interface and Infrastructure share the outer ring, around Application, around a pure Go Domain. Dependencies point inward. A side panel lists the write path and built-in guardrails.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="560" rx="20" fill="#F4F7FB"/>
+  <rect x="1" y="1" width="958" height="558" rx="19" fill="none" stroke="#C5D0DE" stroke-width="2"/>
+  <text x="40" y="48" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">go-ddd architecture</text>
+  <text x="40" y="74" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#334155">Onion layers · Go · Echo · pgx + sqlc · dependencies point inward</text>
+  <path d="M40 310V128a28 28 0 0 1 28-28H572a28 28 0 0 1 28 28V310z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <path d="M40 310V492a28 28 0 0 0 28 28H572a28 28 0 0 0 28-28V310z" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="60" y="128" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A" letter-spacing="0.08em">INTERFACE</text>
+  <text x="60" y="148" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1E40AF">Echo controllers · request / response DTOs · health probes</text>
+  <rect x="84" y="168" width="472" height="284" rx="22" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="104" y="196" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5B21B6" letter-spacing="0.08em">APPLICATION</text>
+  <text x="104" y="216" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6D28D9">CQRS commands · queries · services · idempotency</text>
+  <rect x="128" y="236" width="384" height="180" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="148" y="266" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400E" letter-spacing="0.08em">DOMAIN  ·  PURE GO</text>
+  <text x="148" y="294" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#78350F">Seller · Product · Money</text>
+  <text x="148" y="318" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#78350F">ValidatedSeller · ValidatedProduct</text>
+  <text x="148" y="342" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#78350F">Repository interfaces · domain events</text>
+  <text x="148" y="374" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#92400E">Imports only stdlib + google/uuid</text>
+  <text x="148" y="394" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#92400E">No Echo, pgx or sqlc</text>
+  <text x="60" y="480" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#312E81" letter-spacing="0.08em">INFRASTRUCTURE</text>
+  <text x="60" y="500" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#3730A3">Postgres repositories · outbox relay · config</text>
+  <line x1="488" y1="140" x2="488" y2="164" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="488" y1="208" x2="488" y2="232" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="488" y1="480" x2="488" y2="456" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="624" y="100" width="296" height="420" rx="20" fill="#FFFFFF" stroke="#C5D0DE" stroke-width="2"/>
+  <text x="648" y="136" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Write path: create product</text>
+  <circle cx="660" cy="168" r="8" fill="#1D4ED8"/>
+  <text x="678" y="173" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">HTTP + Idempotency-Key</text>
+  <circle cx="660" cy="204" r="8" fill="#6D28D9"/>
+  <text x="678" y="209" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">Service reserves idempotency key</text>
+  <circle cx="660" cy="240" r="8" fill="#B45309"/>
+  <text x="678" y="245" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">NewMoney · NewProduct</text>
+  <circle cx="660" cy="276" r="8" fill="#B45309"/>
+  <text x="678" y="281" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">NewValidatedProduct</text>
+  <circle cx="660" cy="312" r="8" fill="#4338CA"/>
+  <text x="678" y="317" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">Row + outbox, one transaction</text>
+  <circle cx="660" cy="348" r="8" fill="#4338CA"/>
+  <text x="678" y="353" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">Relay publishes at-least-once</text>
+  <line x1="648" y1="378" x2="896" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="648" y="406" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Built-in guardrails</text>
+  <text x="648" y="432" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Create / Update accept only ValidatedX</text>
+  <text x="648" y="452" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Money is integer minor units, no floats</text>
+  <text x="648" y="472" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Failed updates leave entity untouched</text>
+  <text x="648" y="492" font-family="ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Reused key + new payload is rejected</text>
+</svg>

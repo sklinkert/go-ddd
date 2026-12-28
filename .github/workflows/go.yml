@@ -40,12 +40,7 @@ jobs:
     # The repository tests use testcontainers, which need Docker.
     # The ubuntu-latest runner ships with Docker pre-installed.
     - name: Test
-      run: go test -race -coverprofile=coverage.out -covermode=atomic ./...
-
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v5
-      with:
-        files: coverage.out
+      run: go test -race ./...
 
   lint:
     runs-on: ubuntu-latest
